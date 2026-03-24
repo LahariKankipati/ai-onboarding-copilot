@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supabase Docs — Getting Started</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fff;color:#1a1a1a;font-size:15px;line-height:1.7}
+nav{border-bottom:1px solid #f0f0f0;padding:0 24px;height:60px;display:flex;align-items:center;gap:24px;position:sticky;top:0;background:#fff;z-index:100}
+.nav-logo{font-size:18px;font-weight:700;color:#1a1a1a;text-decoration:none;display:flex;align-items:center;gap:8px}
+.nav-dot{width:8px;height:8px;border-radius:50%;background:#3ecf8e}
+.nav-links{display:flex;gap:20px}
+.nav-links a{font-size:14px;color:#666;text-decoration:none}
+.nav-links a:hover,.nav-links a.active{color:#1a1a1a;font-weight:500}
+.layout{display:flex;max-width:1200px;margin:0 auto}
+aside{width:240px;flex-shrink:0;padding:28px 0;border-right:1px solid #f0f0f0;height:calc(100vh - 60px);overflow-y:auto;position:sticky;top:60px}
+.sidebar-section{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#999;padding:10px 20px 6px}
+.sidebar-link{display:block;font-size:13px;color:#555;text-decoration:none;padding:5px 20px;border-left:2px solid transparent;transition:all .1s}
+.sidebar-link:hover{color:#1a1a1a;background:#f9f9f9}
+.sidebar-link.active{color:#1a1a1a;font-weight:500;border-left-color:#3ecf8e;background:#f0fdf6}
+main{flex:1;padding:40px 64px 80px;max-width:780px}
+.breadcrumb{font-size:12px;color:#999;margin-bottom:24px}
+.breadcrumb a{color:#999;text-decoration:none}
+h1{font-size:32px;font-weight:700;margin-bottom:12px;line-height:1.2}
+.subtitle{font-size:16px;color:#555;margin-bottom:32px}
+h2{font-size:22px;font-weight:600;margin:40px 0 14px}
+p{margin-bottom:16px;color:#333}
+a{color:#3ecf8e;text-decoration:none}
+.callout{background:#f0fdf6;border:1px solid #a7f3d0;border-radius:8px;padding:14px 18px;margin:20px 0;font-size:14px;color:#065f46}
+pre{background:#1a1a1a;color:#e8e6e0;border-radius:10px;padding:18px 20px;font-size:13px;line-height:1.6;overflow-x:auto;margin:16px 0;font-family:'Courier New',monospace}
+code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:13px;font-family:'Courier New',monospace}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
+.card{border:1px solid #f0f0f0;border-radius:10px;padding:18px;text-decoration:none;color:inherit;display:block;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:#3ecf8e;box-shadow:0 2px 12px rgba(62,207,142,.1)}
+.card h3{font-size:15px;font-weight:600;margin-bottom:6px;color:#1a1a1a}
+.card p{font-size:13px;color:#666;margin:0}
+.demo-banner{background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:12px 18px;margin-bottom:24px;font-size:13px;color:#92400e}
+.demo-banner strong{font-weight:600}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html"><div class="nav-dot"></div>Supabase</a>
+  <div class="nav-links">
+    <a href="index.html" class="active">Docs</a>
+    <a href="#">Reference</a>
+    <a href="#">Blog</a>
+  </div>
+</nav>
+<div class="layout">
+  <aside>
+    <div class="sidebar-section">Getting started</div>
+    <a class="sidebar-link active" href="index.html">Introduction</a>
+    <a class="sidebar-link" href="quickstart.html">Quickstart</a>
+    <div class="sidebar-section">Database</div>
+    <a class="sidebar-link" href="database.html">Tables & Data</a>
+    <a class="sidebar-link" href="database.html">Queries</a>
+    <div class="sidebar-section">Auth</div>
+    <a class="sidebar-link" href="auth.html">Overview</a>
+    <a class="sidebar-link" href="rls.html">Row Level Security</a>
+    <div class="sidebar-section">Storage</div>
+    <a class="sidebar-link" href="storage.html">Overview</a>
+    <a class="sidebar-link" href="storage.html">Uploads</a>
+    <div class="sidebar-section">Realtime</div>
+    <a class="sidebar-link" href="realtime.html">Overview</a>
+    <div class="sidebar-section">Edge Functions</div>
+    <a class="sidebar-link" href="functions.html">Overview</a>
+  </aside>
+  <main>
+    <div class="demo-banner"><strong>Demo site:</strong> This simulates a real SaaS docs page. The AI copilot widget is embedded in the bottom-right corner. Browse around, stay on a page for 45+ seconds, and watch the proactive tips appear.</div>
+    <div class="breadcrumb"><a href="#">Docs</a> › Getting Started</div>
+    <h1>Welcome to Supabase</h1>
+    <p class="subtitle">Supabase is an open source Firebase alternative. Build in a weekend, scale to millions.</p>
+    <div class="callout">New here? Start with the <a href="quickstart.html">Quickstart guide</a> — you'll have a working app in 5 minutes.</div>
+    <h2>What you can build</h2>
+    <p>Supabase gives you a full backend in minutes. Every project includes a Postgres database, authentication, file storage, realtime subscriptions, and edge functions.</p>
+    <div class="card-grid">
+      <a class="card" href="database.html"><h3>Database</h3><p>Postgres database with a powerful API. Create tables, run queries, set up relationships.</p></a>
+      <a class="card" href="auth.html"><h3>Auth</h3><p>Email, social login, magic links. Row Level Security keeps your data safe.</p></a>
+      <a class="card" href="storage.html"><h3>Storage</h3><p>Store and serve files. Images, videos, documents — all with access control policies.</p></a>
+      <a class="card" href="realtime.html"><h3>Realtime</h3><p>Subscribe to database changes. Build collaborative apps and live dashboards.</p></a>
+    </div>
+    <h2>Quick setup</h2>
+    <pre>npm install @supabase/supabase-js
+
+import { createClient } from '@supabase/supabase-js'
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)</pre>
+    <p>Get your <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> from your project's API settings in the Supabase dashboard.</p>
+  </main>
+</div>
+<script src="../copilot.js" data-api="http://localhost:8001"></script>
+</body>
+</html>

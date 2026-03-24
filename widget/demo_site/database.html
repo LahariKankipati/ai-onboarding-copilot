@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Database | Supabase Docs</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fff;color:#1a1a1a;font-size:15px;line-height:1.7}
+nav{border-bottom:1px solid #f0f0f0;padding:0 24px;height:60px;display:flex;align-items:center;gap:24px;position:sticky;top:0;background:#fff;z-index:100}
+.nav-logo{font-size:18px;font-weight:700;color:#1a1a1a;text-decoration:none;display:flex;align-items:center;gap:8px}
+.nav-dot{width:8px;height:8px;border-radius:50%;background:#3ecf8e}
+.nav-links a{font-size:14px;color:#666;text-decoration:none;margin-left:20px}
+.layout{display:flex;max-width:1200px;margin:0 auto}
+aside{width:240px;flex-shrink:0;padding:28px 0;border-right:1px solid #f0f0f0;height:calc(100vh - 60px);overflow-y:auto;position:sticky;top:60px}
+.sidebar-section{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#999;padding:10px 20px 6px}
+.sidebar-link{display:block;font-size:13px;color:#555;text-decoration:none;padding:5px 20px;border-left:2px solid transparent;transition:all .1s}
+.sidebar-link:hover{color:#1a1a1a;background:#f9f9f9}
+.sidebar-link.active{color:#1a1a1a;font-weight:500;border-left-color:#3ecf8e;background:#f0fdf6}
+main{flex:1;padding:40px 64px 80px;max-width:780px}
+.breadcrumb{font-size:12px;color:#999;margin-bottom:24px}
+.breadcrumb a{color:#999;text-decoration:none}
+h1{font-size:32px;font-weight:700;margin-bottom:12px}
+.subtitle{font-size:16px;color:#555;margin-bottom:32px}
+h2{font-size:22px;font-weight:600;margin:40px 0 14px}
+p{margin-bottom:16px;color:#333}
+a{color:#3ecf8e;text-decoration:none}
+.callout{background:#f0fdf6;border:1px solid #a7f3d0;border-radius:8px;padding:14px 18px;margin:20px 0;font-size:14px;color:#065f46}
+pre{background:#1a1a1a;color:#e8e6e0;border-radius:10px;padding:18px 20px;font-size:13px;line-height:1.6;overflow-x:auto;margin:16px 0;font-family:'Courier New',monospace}
+code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:13px;font-family:'Courier New',monospace}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html"><div class="nav-dot"></div>Supabase</a>
+  <div class="nav-links"><a href="index.html">Docs</a><a href="#">Reference</a></div>
+</nav>
+<div class="layout">
+  <aside>
+    <div class="sidebar-section">Getting started</div>
+    <a class="sidebar-link" href="index.html">Introduction</a>
+    <div class="sidebar-section">Database</div>
+    <a class="sidebar-link active" href="database.html">Tables & Data</a>
+    <div class="sidebar-section">Auth</div>
+    <a class="sidebar-link" href="auth.html">Overview</a>
+    <a class="sidebar-link" href="rls.html">Row Level Security</a>
+    <div class="sidebar-section">Storage</div>
+    <a class="sidebar-link" href="storage.html">Overview</a>
+    <div class="sidebar-section">Realtime</div>
+    <a class="sidebar-link" href="realtime.html">Overview</a>
+    <div class="sidebar-section">Edge Functions</div>
+    <a class="sidebar-link" href="functions.html">Overview</a>
+  </aside>
+  <main>
+    <div class="breadcrumb"><a href="index.html">Docs</a> › Database</div>
+    <h1>Tables & Data</h1>
+    <p class="subtitle">Your Supabase project comes with a full Postgres database. Create tables, run queries, and set up relationships.</p>
+    <div class="callout">After you create a table, remember to enable Row Level Security before going to production.</div>
+    <h2>Creating a table</h2>
+    <p>Use the Table Editor in the Supabase dashboard or run SQL directly:</p>
+    <pre>CREATE TABLE profiles (
+  id UUID REFERENCES auth.users ON DELETE CASCADE,
+  username TEXT UNIQUE,
+  avatar_url TEXT,
+  PRIMARY KEY (id)
+);</pre>
+    <h2>Inserting data</h2>
+    <pre>const { data, error } = await supabase
+  .from('profiles')
+  .insert({ id: user.id, username: 'lahari' })</pre>
+    <h2>Querying data</h2>
+    <pre>const { data, error } = await supabase
+  .from('profiles')
+  .select('*')
+  .eq('username', 'lahari')</pre>
+    <h2>Joins</h2>
+    <pre>const { data, error } = await supabase
+  .from('posts')
+  .select('*, profiles(username, avatar_url)')</pre>
+    <p>Next: protect your data with <a href="rls.html">Row Level Security</a>.</p>
+  </main>
+</div>
+<script src="../copilot.js" data-api="http://localhost:8001"></script>
+</body>
+</html>

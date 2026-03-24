@@ -1,0 +1,59 @@
+# Core RAG
+langchain==0.2.16
+langchain-openai==0.1.23
+langchain-community==0.2.16
+
+# Vector store
+qdrant-client==1.10.1
+
+# Embeddings (free local option — no API cost)
+sentence-transformers==3.0.1
+
+# Web scraping
+beautifulsoup4==4.12.3
+requests==2.32.3
+lxml==5.3.0
+
+# Sparse search (BM25)
+rank-bm25==0.2.2
+
+# Reranking
+# (uses sentence-transformers CrossEncoder — already installed above)
+
+# API server
+fastapi==0.112.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9
+slowapi==0.1.9
+
+# Redis (user state storage)
+redis==5.0.8
+
+# Async HTTP
+httpx==0.27.0
+
+# Data validation
+pydantic==2.8.2
+pydantic-settings==2.4.0
+
+# LLM tokenization
+tiktoken==0.7.0
+
+# Utilities
+python-dotenv==1.0.1
+tenacity==8.5.0        # retry logic for API calls
+tqdm==4.66.5           # progress bars during ingestion
+loguru==0.7.2          # clean logging
+
+# Evaluation
+ragas==0.1.18          # RAG evaluation metrics
+datasets==2.21.0       # for eval dataset handling
+
+# Testing
+pytest==8.3.2
+pytest-asyncio==0.23.8
+pytest-cov==5.0.0
+
+# Dev tools
+black==24.8.0
+ruff==0.6.3

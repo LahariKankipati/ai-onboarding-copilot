@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Row Level Security | Supabase Docs</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fff;color:#1a1a1a;font-size:15px;line-height:1.7}
+nav{border-bottom:1px solid #f0f0f0;padding:0 24px;height:60px;display:flex;align-items:center;gap:24px;position:sticky;top:0;background:#fff;z-index:100}
+.nav-logo{font-size:18px;font-weight:700;color:#1a1a1a;text-decoration:none;display:flex;align-items:center;gap:8px}
+.nav-dot{width:8px;height:8px;border-radius:50%;background:#3ecf8e}
+.nav-links a{font-size:14px;color:#666;text-decoration:none;margin-left:20px}
+.layout{display:flex;max-width:1200px;margin:0 auto}
+aside{width:240px;flex-shrink:0;padding:28px 0;border-right:1px solid #f0f0f0;height:calc(100vh - 60px);overflow-y:auto;position:sticky;top:60px}
+.sidebar-section{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#999;padding:10px 20px 6px}
+.sidebar-link{display:block;font-size:13px;color:#555;text-decoration:none;padding:5px 20px;border-left:2px solid transparent;transition:all .1s}
+.sidebar-link:hover{color:#1a1a1a;background:#f9f9f9}
+.sidebar-link.active{color:#1a1a1a;font-weight:500;border-left-color:#3ecf8e;background:#f0fdf6}
+main{flex:1;padding:40px 64px 80px;max-width:780px}
+.breadcrumb{font-size:12px;color:#999;margin-bottom:24px}
+.breadcrumb a{color:#999;text-decoration:none}
+h1{font-size:32px;font-weight:700;margin-bottom:12px}
+.subtitle{font-size:16px;color:#555;margin-bottom:32px}
+h2{font-size:22px;font-weight:600;margin:40px 0 14px}
+p{margin-bottom:16px;color:#333}
+a{color:#3ecf8e;text-decoration:none}
+.callout{background:#f0fdf6;border:1px solid #a7f3d0;border-radius:8px;padding:14px 18px;margin:20px 0;font-size:14px;color:#065f46}
+.callout-warn{background:#fffbeb;border-color:#fcd34d;color:#92400e}
+pre{background:#1a1a1a;color:#e8e6e0;border-radius:10px;padding:18px 20px;font-size:13px;line-height:1.6;overflow-x:auto;margin:16px 0;font-family:'Courier New',monospace}
+code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:13px;font-family:'Courier New',monospace}
+.timer-hint{background:#f5f5f5;border-radius:8px;padding:10px 14px;font-size:13px;color:#666;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+#countdown{font-weight:700;color:#1a1a1a;min-width:30px;display:inline-block}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html"><div class="nav-dot"></div>Supabase</a>
+  <div class="nav-links">
+    <a href="index.html">Docs</a><a href="#">Reference</a>
+  </div>
+</nav>
+<div class="layout">
+  <aside>
+    <div class="sidebar-section">Getting started</div>
+    <a class="sidebar-link" href="index.html">Introduction</a>
+    <div class="sidebar-section">Database</div>
+    <a class="sidebar-link" href="database.html">Tables & Data</a>
+    <div class="sidebar-section">Auth</div>
+    <a class="sidebar-link" href="auth.html">Overview</a>
+    <a class="sidebar-link active" href="rls.html">Row Level Security</a>
+    <div class="sidebar-section">Storage</div>
+    <a class="sidebar-link" href="storage.html">Overview</a>
+    <div class="sidebar-section">Realtime</div>
+    <a class="sidebar-link" href="realtime.html">Overview</a>
+    <div class="sidebar-section">Edge Functions</div>
+    <a class="sidebar-link" href="functions.html">Overview</a>
+  </aside>
+  <main>
+    <div class="breadcrumb"><a href="index.html">Docs</a> › <a href="auth.html">Auth</a> › Row Level Security</div>
+    <h1>Row Level Security</h1>
+    <p class="subtitle">Control which users can access and modify rows in your database tables.</p>
+    <div class="timer-hint">
+      Demo: stay on this page for <span id="countdown">45</span>s without asking a question — the copilot will proactively offer to explain RLS.
+    </div>
+    <div class="callout">Enable RLS on every table in your public schema. Without it, any user with your anon key can read all data.</div>
+    <h2>Overview</h2>
+    <p>Row Level Security (RLS) is a Postgres feature that lets you write policies controlling which rows a user can see or modify. When RLS is enabled on a table, Postgres automatically applies your policies to filter results.</p>
+    <h2>Enable RLS</h2>
+    <pre>ALTER TABLE profiles ENABLE ROW LEVEL SECURITY;</pre>
+    <div class="callout-warn callout">Once enabled, no rows are returned until you add a policy. Create your policies before testing.</div>
+    <h2>Create a policy</h2>
+    <p>The most common pattern — users can only see their own rows:</p>
+    <pre>CREATE POLICY "Users can read own profile"
+ON profiles FOR SELECT
+USING (auth.uid() = user_id);</pre>
+    <h2>Policy helpers</h2>
+    <p><code>auth.uid()</code> returns the current user's UUID. Use it in any policy to filter by user. <code>auth.role()</code> returns <code>authenticated</code> or <code>anon</code>. <code>auth.jwt()</code> returns the full JWT payload for custom claims.</p>
+  </main>
+</div>
+<script>
+// Countdown timer to show when tip will fire
+let secs = 45;
+const el = document.getElementById('countdown');
+const interval = setInterval(() => {
+  secs--;
+  if (el) el.textContent = Math.max(0, secs);
+  if (secs <= 0) {
+    clearInterval(interval);
+    if (el) el.parentElement.innerHTML = 'Copilot tip should appear any moment now...';
+  }
+}, 1000);
+</script>
+<script src="../copilot.js" data-api="http://localhost:8001"></script>
+</body>
+</html>

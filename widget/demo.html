@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Row Level Security | Supabase Docs</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #fff; color: #1a1a1a; line-height: 1.7; font-size: 15px;
+  }
+
+  /* ── Nav ─────────────────────────────────────────────────── */
+  nav {
+    border-bottom: 1px solid #f0f0f0; padding: 0 24px;
+    height: 60px; display: flex; align-items: center; gap: 24px;
+    position: sticky; top: 0; background: #fff; z-index: 100;
+  }
+  .nav-logo {
+    font-size: 18px; font-weight: 700; color: #1a1a1a;
+    text-decoration: none; display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #3ecf8e;
+  }
+  .nav-links { display: flex; gap: 20px; margin-left: 8px; }
+  .nav-links a {
+    font-size: 14px; color: #666; text-decoration: none;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: #1a1a1a; }
+  .nav-links a.active { color: #1a1a1a; font-weight: 500; }
+  .nav-search {
+    margin-left: auto; background: #f5f5f5; border: none;
+    border-radius: 8px; padding: 7px 14px; font-size: 13px;
+    color: #999; width: 200px; cursor: pointer;
+  }
+
+  /* ── Layout ──────────────────────────────────────────────── */
+  .layout { display: flex; max-width: 1200px; margin: 0 auto; }
+
+  /* ── Sidebar ─────────────────────────────────────────────── */
+  aside {
+    width: 240px; flex-shrink: 0; padding: 28px 0;
+    border-right: 1px solid #f0f0f0; height: calc(100vh - 60px);
+    overflow-y: auto; position: sticky; top: 60px;
+  }
+  .sidebar-section {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .08em; color: #999; padding: 10px 20px 6px;
+  }
+  .sidebar-link {
+    display: block; font-size: 13px; color: #555;
+    text-decoration: none; padding: 5px 20px; transition: all 0.1s;
+    border-left: 2px solid transparent;
+  }
+  .sidebar-link:hover { color: #1a1a1a; background: #f9f9f9; }
+  .sidebar-link.active {
+    color: #1a1a1a; font-weight: 500;
+    border-left-color: #3ecf8e; background: #f0fdf6;
+  }
+
+  /* ── Main content ────────────────────────────────────────── */
+  main {
+    flex: 1; padding: 40px 64px 80px; max-width: 780px; min-width: 0;
+  }
+  .breadcrumb {
+    font-size: 12px; color: #999; margin-bottom: 24px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .breadcrumb a { color: #999; text-decoration: none; }
+  .breadcrumb a:hover { color: #1a1a1a; }
+  h1 { font-size: 32px; font-weight: 700; margin-bottom: 12px; line-height: 1.2; }
+  .subtitle { font-size: 16px; color: #555; margin-bottom: 32px; line-height: 1.6; }
+  h2 { font-size: 22px; font-weight: 600; margin: 40px 0 14px; }
+  h3 { font-size: 17px; font-weight: 600; margin: 28px 0 10px; }
+  p { margin-bottom: 16px; color: #333; }
+  a { color: #3ecf8e; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .callout {
+    background: #f0fdf6; border: 1px solid #a7f3d0;
+    border-radius: 8px; padding: 14px 18px; margin: 20px 0;
+    font-size: 14px; color: #065f46; line-height: 1.6;
+  }
+  .callout-warning {
+    background: #fffbeb; border-color: #fcd34d; color: #92400e;
+  }
+
+  pre {
+    background: #1a1a1a; color: #e8e6e0;
+    border-radius: 10px; padding: 18px 20px;
+    font-family: 'Fira Code', 'Courier New', monospace;
+    font-size: 13px; line-height: 1.6; overflow-x: auto;
+    margin: 16px 0;
+  }
+  code {
+    background: #f0f0f0; padding: 2px 6px; border-radius: 4px;
+    font-family: 'Fira Code', 'Courier New', monospace; font-size: 13px;
+  }
+  pre code { background: none; padding: 0; }
+  .kw { color: #c678dd; }
+  .str { color: #98c379; }
+  .cm { color: #7f848e; }
+  .fn { color: #61afef; }
+  .num { color: #e5c07b; }
+
+  /* ── TOC (right panel) ───────────────────────────────────── */
+  .toc-panel {
+    width: 220px; flex-shrink: 0; padding: 28px 20px;
+    position: sticky; top: 60px; height: calc(100vh - 60px);
+    overflow-y: auto;
+  }
+  .toc-title {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .08em; color: #999; margin-bottom: 10px;
+  }
+  .toc-link {
+    display: block; font-size: 12px; color: #888;
+    text-decoration: none; padding: 4px 0; transition: color 0.1s;
+  }
+  .toc-link:hover { color: #1a1a1a; }
+  .toc-link.sub { padding-left: 12px; }
+
+  /* ── Divider ─────────────────────────────────────────────── */
+  hr { border: none; border-top: 1px solid #f0f0f0; margin: 32px 0; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-dot"></div>
+    Supabase
+  </a>
+  <div class="nav-links">
+    <a href="#">Docs</a>
+    <a href="#">Reference</a>
+    <a href="#">Blog</a>
+  </div>
+  <input class="nav-search" placeholder="Search docs..." readonly>
+</nav>
+
+<div class="layout">
+
+  <aside>
+    <div class="sidebar-section">Getting started</div>
+    <a class="sidebar-link" href="#">Introduction</a>
+    <a class="sidebar-link" href="#">Quickstart</a>
+
+    <div class="sidebar-section">Database</div>
+    <a class="sidebar-link" href="#">Tables</a>
+    <a class="sidebar-link" href="#">Queries</a>
+    <a class="sidebar-link" href="#">Joins</a>
+
+    <div class="sidebar-section">Auth</div>
+    <a class="sidebar-link" href="#">Overview</a>
+    <a class="sidebar-link active" href="#">Row Level Security</a>
+    <a class="sidebar-link" href="#">Policies</a>
+    <a class="sidebar-link" href="#">Email auth</a>
+    <a class="sidebar-link" href="#">Social login</a>
+
+    <div class="sidebar-section">Storage</div>
+    <a class="sidebar-link" href="#">Overview</a>
+    <a class="sidebar-link" href="#">Uploads</a>
+    <a class="sidebar-link" href="#">Buckets</a>
+
+    <div class="sidebar-section">Realtime</div>
+    <a class="sidebar-link" href="#">Overview</a>
+    <a class="sidebar-link" href="#">Subscriptions</a>
+
+    <div class="sidebar-section">Edge Functions</div>
+    <a class="sidebar-link" href="#">Overview</a>
+    <a class="sidebar-link" href="#">Quickstart</a>
+  </aside>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="#">Docs</a> › <a href="#">Auth</a> › Row Level Security
+    </div>
+
+    <h1>Row Level Security</h1>
+    <p class="subtitle">
+      Use Postgres Row Level Security to control which users can access and modify data in your tables.
+    </p>
+
+    <div class="callout">
+      <strong>Recommendation:</strong> Enable RLS on every table in your public schema.
+      Without it, any user with your anon key can read or write all data.
+    </div>
+
+    <h2>Overview</h2>
+    <p>
+      Supabase uses Postgres Row Level Security (RLS), which lets you write policies
+      that control access to rows in your database tables. When a user queries a table
+      with RLS enabled, Postgres automatically applies your policies and filters the results.
+    </p>
+    <p>
+      Policies are SQL expressions attached to a table. They receive the authenticated
+      user's JWT automatically, so you can reference <code>auth.uid()</code> to filter
+      rows by the current user.
+    </p>
+
+    <h2>Enable RLS</h2>
+    <p>
+      Enable RLS on a table using the <code>ALTER TABLE</code> command:
+    </p>
+    <pre><span class="cm">-- Enable RLS on the table</span>
+<span class="kw">ALTER TABLE</span> profiles <span class="kw">ENABLE ROW LEVEL SECURITY</span>;</pre>
+
+    <div class="callout callout-warning">
+      Once RLS is enabled, no rows are returned by default until you create a policy.
+      Make sure to add policies before testing.
+    </div>
+
+    <h2>Creating policies</h2>
+    <p>
+      Policies define who can do what. The most common pattern is to allow users
+      to only access their own rows:
+    </p>
+    <pre><span class="cm">-- Users can only read their own profile</span>
+<span class="kw">CREATE POLICY</span> <span class="str">"Users can read own profile"</span>
+<span class="kw">ON</span> profiles <span class="kw">FOR SELECT</span>
+<span class="kw">USING</span> (<span class="fn">auth.uid</span>() = user_id);
+
+<span class="cm">-- Users can only update their own profile</span>
+<span class="kw">CREATE POLICY</span> <span class="str">"Users can update own profile"</span>
+<span class="kw">ON</span> profiles <span class="kw">FOR UPDATE</span>
+<span class="kw">USING</span> (<span class="fn">auth.uid</span>() = user_id);</pre>
+
+    <h2>Policy helpers</h2>
+    <p>Supabase provides several helper functions for common policy patterns:</p>
+    <ul style="padding-left:20px;margin-bottom:16px;color:#333">
+      <li style="margin-bottom:8px"><code>auth.uid()</code> — the current user's UUID</li>
+      <li style="margin-bottom:8px"><code>auth.email()</code> — the current user's email</li>
+      <li style="margin-bottom:8px"><code>auth.role()</code> — the current user's role (authenticated / anon)</li>
+      <li><code>auth.jwt()</code> — the full JWT payload (access custom claims)</li>
+    </ul>
+
+    <h3>Public access policy</h3>
+    <pre><span class="cm">-- Anyone can read public posts</span>
+<span class="kw">CREATE POLICY</span> <span class="str">"Public posts are visible to everyone"</span>
+<span class="kw">ON</span> posts <span class="kw">FOR SELECT</span>
+<span class="kw">USING</span> (is_public = <span class="kw">true</span>);</pre>
+
+    <h3>Admin bypass pattern</h3>
+    <pre><span class="cm">-- Admins can access everything</span>
+<span class="kw">CREATE POLICY</span> <span class="str">"Admins have full access"</span>
+<span class="kw">ON</span> profiles <span class="kw">FOR ALL</span>
+<span class="kw">USING</span> (<span class="fn">auth.jwt</span>() ->> <span class="str">'role'</span> = <span class="str">'admin'</span>);</pre>
+
+    <hr>
+
+    <h2>Testing policies</h2>
+    <p>
+      The Supabase dashboard has a built-in policy simulator. You can impersonate
+      a user by providing their JWT and test which rows they can access.
+    </p>
+    <p>
+      You can also test via the Supabase client by calling <code>signInWithPassword()</code>
+      and then making queries — the client automatically attaches the user's JWT.
+    </p>
+
+    <h2>Common patterns</h2>
+    <p>See the full examples in the Supabase documentation for these patterns:</p>
+    <ul style="padding-left:20px;color:#333">
+      <li style="margin-bottom:6px">Team-based access (users share rows via a teams table)</li>
+      <li style="margin-bottom:6px">Hierarchical access (managers can see their team's data)</li>
+      <li style="margin-bottom:6px">Row ownership with cascading deletes</li>
+      <li>Multi-tenant applications</li>
+    </ul>
+
+  </main>
+
+  <div class="toc-panel">
+    <div class="toc-title">On this page</div>
+    <a class="toc-link" href="#">Overview</a>
+    <a class="toc-link" href="#">Enable RLS</a>
+    <a class="toc-link" href="#">Creating policies</a>
+    <a class="toc-link sub" href="#">Policy helpers</a>
+    <a class="toc-link sub" href="#">Public access</a>
+    <a class="toc-link sub" href="#">Admin bypass</a>
+    <a class="toc-link" href="#">Testing policies</a>
+    <a class="toc-link" href="#">Common patterns</a>
+  </div>
+
+</div>
+
+<!-- AI Onboarding Copilot widget — 1 line to embed -->
+<script src="copilot.js" data-api="http://localhost:8001"></script>
+
+</body>
+</html>

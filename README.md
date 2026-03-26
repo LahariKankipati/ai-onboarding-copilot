@@ -93,4 +93,10 @@ FastAPI · Redis · Vanilla JS · Railway
 
 ---
 
-*Built by Lahari Kankipati — M.Eng. AI, University of Cincinnati*
+## Why this matters
+
+Improves SaaS activation and reduces user drop-off by proactively guiding users in real time — solving a key limitation of traditional reactive onboarding systems.
+
+---
+
+*Built by Lahari Kankipati*
